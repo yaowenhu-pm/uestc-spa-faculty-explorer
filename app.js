@@ -223,7 +223,7 @@ function restoreUrl() {
 }
 
 async function init() {
-  const [facultyResponse, statisticsResponse] = await Promise.all([fetch("./data/faculty.public.json?v=20260921-v3.2"), fetch("./data/statistics.json?v=20260921-v3.2")]);
+  const [facultyResponse, statisticsResponse] = await Promise.all([fetch("./data/faculty.public.json", { cache: "no-cache" }), fetch("./data/statistics.json", { cache: "no-cache" })]);
   if (!facultyResponse.ok || !statisticsResponse.ok) throw new Error("数据加载失败");
   state.faculty = await facultyResponse.json(); state.statistics = await statisticsResponse.json();
   populateFilters(); renderStats(); bindControls(); restoreUrl();
